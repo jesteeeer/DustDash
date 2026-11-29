@@ -13,7 +13,7 @@ BACKGROUND_IMAGE_PATH = ASSET_DIR / "desert_background.bmp"
 CLOUDS_IMAGE_PATH = ASSET_DIR / "desert_clouds.bmp"
 MOUNTAINS_IMAGE_PATH = ASSET_DIR / "desert_mountain.bmp"
 GROUND_IMAGE_PATH = ASSET_DIR / "GROUND.bmp"
-FONT_PATH = ASSET_DIR / "Pixeled.ttf"
+FONT_PATH = ASSET_DIR / "VCR_OSD_MONO_1.001.ttf"
 
 
 def load_images():
