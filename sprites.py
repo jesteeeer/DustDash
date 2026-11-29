@@ -47,7 +47,7 @@ class _Obstacle(pygame.sprite.Sprite):
 
 class Rock(_Obstacle):
     def __init__(self):
-        super().__init__((58, 42), (105, 91, 77), SCREEN_HEIGHT - 100)
+        super().__init__((58, 42), (105, 91, 77), SCREEN_HEIGHT - 95)
         points = [(2, 39), (10, 13), (24, 2), (43, 7), (57, 34), (48, 41)]
         pygame.draw.polygon(self.image, self.color, points)
         pygame.draw.polygon(self.image, (65, 57, 51), points, 3)
@@ -55,7 +55,7 @@ class Rock(_Obstacle):
 
 class Cactus(_Obstacle):
     def __init__(self):
-        super().__init__((42, 78), (47, 119, 57), SCREEN_HEIGHT - 100)
+        super().__init__((42, 78), (47, 119, 57), SCREEN_HEIGHT - 95)
         pygame.draw.rect(self.image, self.color, (15, 5, 13, 73), border_radius=5)
         pygame.draw.rect(self.image, self.color, (2, 28, 16, 10), border_radius=4)
         pygame.draw.rect(self.image, self.color, (2, 21, 9, 20), border_radius=4)
