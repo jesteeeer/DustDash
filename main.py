@@ -131,8 +131,12 @@ class DesertAdventure:
         self.screen.blit(self.mountains, (-self.mountains_x, mountain_y))
         self.screen.blit(self.mountains, (SCREEN_WIDTH - self.mountains_x, mountain_y))
         ground_y = SCREEN_HEIGHT - self.ground.get_height()
-        self.screen.blit(self.ground, (-self.ground_x, ground_y))
-        self.screen.blit(self.ground, (SCREEN_WIDTH - self.ground_x, ground_y))
+        pygame.draw.rect(
+        self.screen,
+        (210, 145, 75),
+        (0, ground_y, SCREEN_WIDTH, self.ground.get_height()),
+        )
+
 
     def _draw_game(self):
         self._draw_background()
@@ -159,12 +163,19 @@ class DesertAdventure:
         pygame.display.flip()
 
     def _draw_pause_screen(self):
-        self._draw_game()
-        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
-        overlay.fill((0, 0, 0, 150))
-        self.screen.blit(overlay, (0, 0))
-        self._draw_text("PAUSED", (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2), self.title_font, center=True)
-        self._draw_text("Press P or Enter to continue", (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 55), self.font, center=True)
+        self._draw_background()
+        self.screen.blit(self.character.image, self.character.rect)
+        self.rocks.draw(self.screen)
+        self.birds.draw(self.screen)
+        self.cacti.draw(self.screen)
+        self._draw_text(f"Score: {self.score}", (20, 20), self.font)
+        self._draw_text("P: pause   Esc: quit", (20, 55), self.font)
+        self._draw_text(
+        "GAME IS PAUSED",
+        (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 100),
+        self.font,
+        center=True,
+        )
         pygame.display.flip()
 
     def _draw_game_over_screen(self):
@@ -177,7 +188,7 @@ class DesertAdventure:
         pygame.display.flip()
 
     def _draw_text(self, text, position, font, center=False):
-        rendered = font.render(text, True, (255, 255, 255))
+        rendered = font.render(text, True, (0, 0, 0))
         rect = rendered.get_rect()
         if center:
             rect.center = position
