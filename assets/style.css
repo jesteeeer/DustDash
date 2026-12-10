@@ -9,4 +9,7 @@
 
 body {
     font-family: "VCR OSD Mono", monospace;
+    min-height: 100vh;
+    margin: 0;
+    background: url("../desert_background.bmp") center / cover no-repeat fixed;
 }
