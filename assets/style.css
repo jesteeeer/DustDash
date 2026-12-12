@@ -13,3 +13,7 @@ body {
     margin: 0;
     background: url("../desert_background.bmp") center / cover no-repeat fixed;
 }
+
+.home-font{
+    font-size: 10rem;
+}
